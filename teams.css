@@ -4,30 +4,31 @@
 */
 
 :root {
-    /* --- LEAGUE BRAND --- */
+    /* --- LEAGUE BRAND (90s arcade style) --- */
 
-    /* Gold Palette */
-    --brand-gold-rgb: 212, 168, 75;
+    /* Gold Palette - bright coin/insert style */
+    --brand-gold-rgb: 255, 215, 0;
     --brand-gold: rgb(var(--brand-gold-rgb));
-    /* #d4a84b */
-    --brand-gold-soft: rgba(var(--brand-gold-rgb), 0.6);
+    /* #FFD700 */
+    --brand-gold-soft: rgba(var(--brand-gold-rgb), 0.75);
 
     /* --- NBA TEAMS --- */
 
-    /* Phoenix Suns */
-    --brand-suns-primary-rgb: 42, 26, 80;
-    /* #2a1a50 */
-    --brand-suns-dark: #160d45;
-    --brand-suns-accent-rgb: 229, 96, 32;
-    /* #E56020 */
-    --brand-suns-accent-light: #F9AD1B;
+    /* Phoenix Suns - electric purple + neon orange */
+    --brand-suns-primary-rgb: 88, 28, 135;
+    /* #581c87 */
+    --brand-suns-dark: #3d0d5c;
+    --brand-suns-accent-rgb: 255, 102, 0;
+    /* #FF6600 neon orange */
+    --brand-suns-accent-light: #FFD000;
 
-    /* Chicago Bulls */
-    --brand-bulls-primary-rgb: 40, 15, 25;
-    /* Deep red/black */
-    --brand-bulls-dark: #0f050a;
-    --brand-bulls-accent-rgb: 206, 17, 65;
-    /* #CE1141 */
+    /* Chicago Bulls - deep red/black + neon red */
+    --brand-bulls-primary-rgb: 60, 8, 28;
+    /* Deep red-black */
+    --brand-bulls-dark: #2a0512;
+    --brand-bulls-accent-rgb: 255, 20, 80;
+    /* #FF1450 neon red */
+    --brand-bulls-accent-light: #FF6B9D;
 }
 
 /* --- DYNAMIC CONTEXT MAPPING --- */
@@ -46,6 +47,5 @@
     --team-dark: var(--brand-bulls-dark);
     --team-accent-rgb: var(--brand-bulls-accent-rgb);
     --team-accent: rgb(var(--team-accent-rgb));
-    --team-accent-light: rgb(var(--brand-bulls-accent-rgb));
-    /* Fallback */
+    --team-accent-light: var(--brand-bulls-accent-light);
 }

@@ -22,31 +22,31 @@
   organized by function for easy customization 
 */
 :root {
-  /* --- BASE PALETTE --- */
+  /* --- BASE PALETTE (90s arcade - brighter, neon-friendly) --- */
 
-  /* Neutral / Navy Scale */
-  --color-base-navy-950: #0a1120;
-  --color-base-navy-900-rgb: 12, 20, 38;
+  /* Neutral / Navy Scale - slightly brighter for CRT glow feel */
+  --color-base-navy-950: #0d0a18;
+  --color-base-navy-900-rgb: 18, 12, 42;
   --color-base-navy-900: rgb(var(--color-base-navy-900-rgb));
-  /* #0c1426 */
-  --color-base-navy-800: #0f1929;
-  --color-base-navy-700-rgb: 18, 29, 50;
+  /* #120c2a */
+  --color-base-navy-800: #1a1235;
+  --color-base-navy-700-rgb: 28, 20, 58;
   --color-base-navy-700: rgb(var(--color-base-navy-700-rgb));
-  /* #121d32 */
-  --color-base-navy-600: #1a2840;
+  /* #1c143a */
+  --color-base-navy-600: #252045;
   /* Court bg */
-  --color-base-navy-500: #152238;
+  --color-base-navy-500: #1e1848;
   /* Court floor mid */
 
   /* Text / Neutral Scale */
-  --color-base-gray-50: #f5f5f7;
+  --color-base-gray-50: #f8f8ff;
   --color-base-white-rgb: 255, 255, 255;
   --color-base-black-rgb: 0, 0, 0;
 
-  /* Effects / Fire */
-  --color-base-orange-400-rgb: 255, 140, 60;
+  /* Effects / Fire - neon orange */
+  --color-base-orange-400-rgb: 255, 160, 40;
   /* Fire Low */
-  --color-base-orange-500-rgb: 255, 150, 0;
+  --color-base-orange-500-rgb: 255, 200, 0;
   /* Fire High */
 
   /* --- CONTEXT ASSIGNMENTS --- */
@@ -145,7 +145,7 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-family-base);
   background:
-    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(20, 35, 60, 0.9), transparent 50%),
+    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(45, 30, 90, 0.95), transparent 50%),
     linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 50%, var(--color-base-navy-950) 100%);
   overflow-x: hidden;
   transition: background 0.3s ease, color 0.3s ease;
@@ -183,11 +183,11 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(255, 215, 0, 0.6) 0%, transparent 15%, transparent 85%, rgba(255, 215, 0, 0.6) 100%),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 0%, transparent 20%, transparent 80%, rgba(255, 255, 255, 0.4) 100%);
+    linear-gradient(to right, rgba(255, 220, 0, 0.75) 0%, transparent 15%, transparent 85%, rgba(255, 220, 0, 0.75) 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 0%, transparent 20%, transparent 80%, rgba(255, 255, 255, 0.5) 100%);
   opacity: 1;
   mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black, transparent 90%);
-  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.6));
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
 }
 
 .court__hoop {
@@ -199,10 +199,11 @@ body {
   border-radius: var(--radius-round);
   transform: translateY(-50%) rotateY(70deg);
   box-shadow:
-    0 0 20px rgba(255, 215, 0, 0.8),
-    inset 0 0 15px rgba(255, 215, 0, 0.5);
+    0 0 24px rgba(255, 215, 0, 0.9),
+    0 0 48px rgba(255, 200, 0, 0.4),
+    inset 0 0 18px rgba(255, 215, 0, 0.6);
   opacity: 1;
-  filter: drop-shadow(0 0 5px #FFD700);
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.9));
 }
 
 .court__hoop--left {
@@ -358,7 +359,7 @@ body::before {
 }
 
 .team.team--heating-up .team__heat-label {
-  color: #e8c04a;
+  color: #FFD54F;
   animation: heat-label-pulse 1.2s ease-in-out infinite;
 }
 
@@ -405,18 +406,21 @@ body::before {
 
 .team--a {
   background:
-    linear-gradient(180deg, rgb(var(--team-base-rgb)) 0%, #1D1160 40%, var(--team-dark) 100%);
-  border-color: rgba(var(--team-accent-rgb), 0.6);
+    linear-gradient(180deg, rgb(var(--team-base-rgb)) 0%, #6b21a8 40%, var(--team-dark) 100%);
+  border-color: rgba(var(--team-accent-rgb), 0.85);
   box-shadow:
-    inset 0 1px 0 rgba(var(--color-white-rgb), 0.08),
+    inset 0 1px 0 rgba(var(--color-white-rgb), 0.12),
     0 4px 20px rgba(var(--color-black-rgb), 0.35),
-    0 0 24px rgba(var(--team-accent-rgb), 0.12);
+    0 0 28px rgba(var(--team-accent-rgb), 0.35);
 }
 
 .team--b {
   background:
-    linear-gradient(180deg, rgba(var(--team-base-rgb), 0.95) 0%, rgba(25, 10, 18, 0.95) 50%, rgba(15, 5, 10, 0.98) 100%);
-  border-color: var(--color-gold-soft);
+    linear-gradient(180deg, rgba(var(--team-base-rgb), 0.98) 0%, rgba(80, 15, 35, 0.98) 50%, var(--team-dark) 100%);
+  border-color: rgba(var(--team-accent-rgb), 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--color-white-rgb), 0.1),
+    0 0 24px rgba(var(--team-accent-rgb), 0.2);
 }
 
 .team__name {
@@ -452,10 +456,10 @@ body::before {
   display: grid;
   place-items: center;
   padding: 0.5rem 0.6rem;
-  border: var(--border-width-sm) solid rgba(var(--color-gold-rgb), 0.35);
+  border: var(--border-width-sm) solid rgba(var(--color-gold-rgb), 0.5);
   background:
-    linear-gradient(180deg, rgba(20, 30, 50, 0.8), rgba(12, 18, 30, 0.9));
-  box-shadow: inset 0 1px 0 rgba(var(--color-white-rgb), 0.06);
+    linear-gradient(180deg, rgba(30, 25, 55, 0.85), rgba(18, 12, 42, 0.95));
+  box-shadow: inset 0 1px 0 rgba(var(--color-white-rgb), 0.08);
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -474,9 +478,9 @@ body::before {
 }
 
 .team--a .score {
-  border-color: rgba(var(--team-accent-rgb), 0.4);
+  border-color: rgba(var(--team-accent-rgb), 0.6);
   background:
-    linear-gradient(180deg, rgba(29, 17, 96, 0.6) 0%, rgba(22, 13, 69, 0.85) 100%);
+    linear-gradient(180deg, rgba(88, 28, 135, 0.5) 0%, rgba(61, 13, 92, 0.9) 100%);
 }
 
 .team--a .score__value {
@@ -549,24 +553,25 @@ body::before {
 }
 
 .team--a .btn--primary {
-  background: linear-gradient(180deg, #2a1a50 0%, #1D1160 100%);
-  /* keeping hex for specific gradient */
-  color: var(--team-accent);
-  border-color: rgba(var(--team-accent-rgb), 0.55);
-  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95);
+  background: linear-gradient(180deg, #6b21a8 0%, #581c87 100%);
+  color: #FFD000;
+  border-color: rgba(var(--team-accent-rgb), 0.9);
+  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95), 0 0 10px rgba(255, 208, 0, 0.5);
   box-shadow:
     0 4px 0 rgba(var(--color-black-rgb), 0.6),
-    inset 0 1px 0 rgba(var(--color-white-rgb), 0.1),
-    0 0 16px rgba(var(--team-accent-rgb), 0.15);
+    inset 0 1px 0 rgba(var(--color-white-rgb), 0.15),
+    0 0 20px rgba(var(--team-accent-rgb), 0.4);
 }
 
 .team--b .btn--primary {
-  background: linear-gradient(180deg, rgba(80, 20, 30, 0.98) 0%, rgba(40, 10, 18, 0.98) 100%);
+  background: linear-gradient(180deg, #9f1239 0%, #7f1d1d 100%);
   color: var(--color-white);
-  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95);
+  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95), 0 0 8px rgba(255, 100, 120, 0.4);
+  border-color: rgba(var(--team-accent-rgb), 0.85);
   box-shadow:
     0 4px 0 rgba(var(--color-black-rgb), 0.6),
-    inset 0 1px 0 rgba(var(--color-white-rgb), 0.12);
+    inset 0 1px 0 rgba(var(--color-white-rgb), 0.2),
+    0 0 18px rgba(var(--team-accent-rgb), 0.35);
 }
 
 .btn--reset {
@@ -659,22 +664,22 @@ body::before {
   0%,
   100% {
     box-shadow:
-      inset 2px 2px 0 rgba(var(--color-white-rgb), 0.18),
+      inset 2px 2px 0 rgba(var(--color-white-rgb), 0.2),
       inset -2px -2px 0 rgba(var(--color-black-rgb), 0.5),
-      inset 0 0 15px rgba(var(--color-fire-low-rgb), 0.2),
-      0 0 20px rgba(255, 120, 40, 0.3);
-    border-color: rgba(var(--color-fire-low-rgb), 0.8);
-    filter: brightness(1.06);
+      inset 0 0 18px rgba(var(--color-fire-low-rgb), 0.35),
+      0 0 28px rgba(255, 160, 40, 0.45);
+    border-color: rgba(var(--color-fire-low-rgb), 0.9);
+    filter: brightness(1.08);
   }
 
   50% {
     box-shadow:
-      inset 2px 2px 0 rgba(var(--color-white-rgb), 0.2),
+      inset 2px 2px 0 rgba(var(--color-white-rgb), 0.22),
       inset -2px -2px 0 rgba(var(--color-black-rgb), 0.45),
-      inset 0 0 22px rgba(255, 160, 80, 0.28),
-      0 0 28px rgba(var(--color-fire-low-rgb), 0.4);
-    border-color: rgba(255, 160, 80, 0.9);
-    filter: brightness(1.1);
+      inset 0 0 26px rgba(255, 200, 80, 0.4),
+      0 0 36px rgba(var(--color-fire-low-rgb), 0.55);
+    border-color: rgba(255, 200, 80, 0.95);
+    filter: brightness(1.14);
   }
 }
 
@@ -683,46 +688,46 @@ body::before {
   0%,
   100% {
     box-shadow:
-      inset 0 0 30px rgba(255, 100, 0, 0.4),
-      inset 0 0 60px rgba(255, 50, 0, 0.2),
-      0 0 40px rgba(var(--color-fire-high-rgb), 0.6),
-      0 0 80px rgba(255, 80, 0, 0.4),
-      0 0 120px rgba(255, 40, 0, 0.25);
+      inset 0 0 35px rgba(255, 180, 0, 0.45),
+      inset 0 0 70px rgba(255, 100, 0, 0.25),
+      0 0 48px rgba(var(--color-fire-high-rgb), 0.7),
+      0 0 96px rgba(255, 150, 0, 0.5),
+      0 0 140px rgba(255, 80, 0, 0.3);
     border-color: rgba(var(--color-fire-high-rgb), 0.95);
-    filter: brightness(1.15);
+    filter: brightness(1.18);
   }
 
   25% {
     box-shadow:
-      inset 0 0 35px rgba(255, 120, 0, 0.5),
-      inset 0 0 70px rgba(255, 60, 0, 0.25),
-      0 0 50px rgba(255, 180, 0, 0.7),
-      0 0 100px rgba(255, 100, 0, 0.45),
-      0 0 140px rgba(255, 50, 0, 0.3);
-    border-color: rgba(255, 200, 50, 0.95);
-    filter: brightness(1.2);
+      inset 0 0 40px rgba(255, 200, 50, 0.55),
+      inset 0 0 80px rgba(255, 120, 0, 0.3),
+      0 0 56px rgba(255, 220, 0, 0.75),
+      0 0 112px rgba(255, 160, 0, 0.5),
+      0 0 160px rgba(255, 80, 0, 0.35);
+    border-color: rgba(255, 220, 80, 0.95);
+    filter: brightness(1.22);
   }
 
   50% {
     box-shadow:
-      inset 0 0 28px rgba(255, 80, 0, 0.45),
-      inset 0 0 55px rgba(255, 40, 0, 0.22),
-      0 0 45px rgba(255, 130, 0, 0.55),
-      0 0 90px rgba(255, 70, 0, 0.4),
-      0 0 130px rgba(255, 30, 0, 0.28);
-    border-color: rgba(255, 140, 0, 0.95);
-    filter: brightness(1.12);
+      inset 0 0 32px rgba(255, 160, 0, 0.5),
+      inset 0 0 65px rgba(255, 80, 0, 0.28),
+      0 0 52px rgba(255, 180, 0, 0.65),
+      0 0 100px rgba(255, 120, 0, 0.48),
+      0 0 148px rgba(255, 60, 0, 0.32);
+    border-color: rgba(255, 180, 0, 0.95);
+    filter: brightness(1.15);
   }
 
   75% {
     box-shadow:
-      inset 0 0 38px rgba(255, 110, 0, 0.48),
-      inset 0 0 75px rgba(255, 55, 0, 0.24),
-      0 0 55px rgba(255, 160, 0, 0.65),
-      0 0 110px rgba(255, 90, 0, 0.42),
-      0 0 150px rgba(255, 45, 0, 0.32);
-    border-color: rgba(255, 180, 40, 0.95);
-    filter: brightness(1.18);
+      inset 0 0 42px rgba(255, 190, 40, 0.52),
+      inset 0 0 85px rgba(255, 100, 0, 0.28),
+      0 0 60px rgba(255, 200, 0, 0.7),
+      0 0 120px rgba(255, 140, 0, 0.5),
+      0 0 168px rgba(255, 70, 0, 0.35);
+    border-color: rgba(255, 210, 60, 0.95);
+    filter: brightness(1.2);
   }
 }
 
@@ -732,20 +737,20 @@ body::before {
 
 .team.team--heating-up .score {
   background:
-    linear-gradient(180deg, rgba(255, 200, 120, 0.12), rgba(60, 35, 20, 0.5)),
-    radial-gradient(120% 120% at 50% 0%, rgba(255, 220, 140, 0.15), transparent 55%);
-  border-color: rgba(var(--color-fire-low-rgb), 0.4);
+    linear-gradient(180deg, rgba(255, 220, 140, 0.2), rgba(70, 45, 25, 0.55)),
+    radial-gradient(120% 120% at 50% 0%, rgba(255, 230, 160, 0.25), transparent 55%);
+  border-color: rgba(var(--color-fire-low-rgb), 0.6);
 }
 
 .team.team--heating-up .score__value {
   color: var(--color-white);
-  -webkit-text-stroke: 2px rgba(255, 220, 150, 0.9);
+  -webkit-text-stroke: 2px rgba(255, 230, 160, 0.95);
   text-shadow:
-    0 0 12px rgba(255, 180, 100, 0.6),
-    0 0 24px rgba(var(--color-fire-low-rgb), 0.4),
+    0 0 14px rgba(255, 200, 120, 0.7),
+    0 0 28px rgba(var(--color-fire-low-rgb), 0.5),
     2px 2px 0 rgba(var(--color-black-rgb), 0.9),
     3px 3px 0 rgba(var(--color-black-rgb), 0.7);
-  filter: drop-shadow(0 0 6px rgba(255, 160, 80, 0.5));
+  filter: drop-shadow(0 0 8px rgba(255, 180, 80, 0.6));
 }
 
 .team--a.team--heating-up,
@@ -762,8 +767,8 @@ body::before {
 }
 
 .team--b.team--heating-up .team__name {
-  color: #e8c04a;
-  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95);
+  color: #FFD54F;
+  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95), 0 0 10px rgba(255, 213, 79, 0.5);
 }
 
 .team.team--on-fire {
@@ -772,9 +777,9 @@ body::before {
 
 .team.team--on-fire .score {
   background:
-    linear-gradient(180deg, rgba(255, 220, 120, 0.35), rgba(220, 180, 80, 0.25));
-  border-color: var(--color-gold-soft);
-  box-shadow: inset 0 0 20px rgba(var(--color-gold-rgb), 0.2);
+    linear-gradient(180deg, rgba(255, 230, 140, 0.4), rgba(255, 200, 80, 0.3));
+  border-color: rgba(var(--color-gold-rgb), 0.8);
+  box-shadow: inset 0 0 24px rgba(var(--color-gold-rgb), 0.35);
 }
 
 .team.team--on-fire .score__value {
@@ -787,29 +792,30 @@ body::before {
 
 /* Team A on fire overrides */
 .team--a.team--on-fire {
-  border-color: rgba(249, 173, 27, 0.7);
+  border-color: rgba(255, 208, 0, 0.9);
   box-shadow:
-    inset 0 1px 0 rgba(var(--color-white-rgb), 0.12),
-    0 0 30px rgba(229, 96, 32, 0.35),
-    0 0 20px rgba(249, 173, 27, 0.2);
+    inset 0 1px 0 rgba(var(--color-white-rgb), 0.15),
+    0 0 36px rgba(255, 102, 0, 0.5),
+    0 0 24px rgba(255, 208, 0, 0.35);
 }
 
 .team--a.team--on-fire .team__name {
   color: var(--team-accent-light);
-  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95), 0 0 12px rgba(249, 173, 27, 0.5);
+  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95), 0 0 14px rgba(255, 208, 0, 0.7);
 }
 
 /* Team B on fire overrides */
 .team--b.team--on-fire {
-  border-color: var(--color-gold-soft);
+  border-color: rgba(255, 215, 0, 0.85);
   box-shadow:
-    inset 0 1px 0 rgba(var(--color-white-rgb), 0.12),
-    0 0 30px rgba(var(--color-gold-rgb), 0.35);
+    inset 0 1px 0 rgba(var(--color-white-rgb), 0.15),
+    0 0 36px rgba(255, 215, 0, 0.45),
+    0 0 24px rgba(255, 20, 80, 0.3);
 }
 
 .team--b.team--on-fire .team__name {
   color: var(--color-gold);
-  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95);
+  text-shadow: 2px 2px 0 rgba(var(--color-black-rgb), 0.95), 0 0 12px rgba(255, 215, 0, 0.6);
 }
 
 /* Accessibility: Respect reduced motion preferences */
